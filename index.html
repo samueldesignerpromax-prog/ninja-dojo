@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Ninja Dojo - Action Platformer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <canvas id="gameCanvas" width="1000" height="500"></canvas>
+        
+        <!-- Interface do Jogador -->
+        <div class="ui-container">
+            <div class="player-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">⚔️</div>
+                    <div class="stat-info">
+                        <div class="stat-label">NINJA</div>
+                        <div class="health-bar">
+                            <div class="health-fill" id="playerHealthFill"></div>
+                        </div>
+                        <div class="health-text" id="playerHealthText">❤️ 100</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗡️</div>
+                    <div class="stat-info">
+                        <div class="stat-label">SHURIKENS</div>
+                        <div class="shuriken-count" id="shurikenCount">5</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="boss-stats hidden" id="bossStats">
+                <div class="stat-card boss-card">
+                    <div class="stat-icon">👹</div>
+                    <div class="stat-info">
+                        <div class="stat-label">CHEFÃO - KAGE</div>
+                        <div class="health-bar">
+                            <div class="health-fill boss-health" id="bossHealthFill"></div>
+                        </div>
+                        <div class="health-text" id="bossHealthText">❤️ 200</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Controles Mobile -->
+        <div class="mobile-controls hidden" id="mobileControls">
+            <div class="control-row">
+                <button class="ctrl-btn" id="btnLeft">◀</button>
+                <button class="ctrl-btn" id="btnRight">▶</button>
+                <button class="ctrl-btn" id="btnJump">▲</button>
+                <button class="ctrl-btn" id="btnAttack">🗡️</button>
+                <button class="ctrl-btn" id="btnShuriken">⭐</button>
+            </div>
+        </div>
+        
+        <!-- Telas de Estado -->
+        <div id="gameOverlay" class="game-overlay hidden">
+            <div class="overlay-card">
+                <h2 id="overlayTitle">GAME OVER</h2>
+                <p id="overlayMessage">Você foi derrotado...</p>
+                <button id="restartButton" class="action-btn">REINICIAR JOGO</button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <span>← →</span> Movimento • <span>↑</span> Pular • <span>X</span> Ataque • <span>Z</span> Shuriken
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
